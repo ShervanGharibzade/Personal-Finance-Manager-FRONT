@@ -187,7 +187,7 @@ export default function TransactionList() {
           </div>
         )}
 
-        <section className="mb-8 grid gap-6 md:grid-cols-2">
+        <section className="mb-8 flex justify-center w-full">
           <form
             onSubmit={handleCreate}
             className="bg-white rounded-lg shadow p-4 space-y-4"
@@ -286,11 +286,21 @@ export default function TransactionList() {
               </div>
             </div>
           </form>
+        </section>
 
-          <div className="bg-white rounded-lg shadow p-4 space-y-4">
+        <section className="bg-white rounded-lg shadow overflow-hidden">
+
+
+          <div className="px-4 pt-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900">
-              Filters
+              Transaction history
             </h2>
+            <p className="text-xs text-slate-500">
+              Page {page + 1} of {Math.max(totalPages, 1)}
+            </p>
+          </div>
+
+        <div className="bg-white shadow px-4 space-y-4">
             <div className="grid gap-3 md:grid-cols-3">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -329,21 +339,6 @@ export default function TransactionList() {
                 />
               </div>
             </div>
-            <p className="text-xs text-slate-500">
-              Dates are sent in your browser&apos;s default format; Spring Boot
-              must be configured to parse them.
-            </p>
-          </div>
-        </section>
-
-        <section className="bg-white rounded-lg shadow overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">
-              Transaction history
-            </h2>
-            <p className="text-xs text-slate-500">
-              Page {page + 1} of {Math.max(totalPages, 1)}
-            </p>
           </div>
 
           {loading ? (
