@@ -31,6 +31,8 @@ export default function TransactionList() {
 
   const navigate = useNavigate();
 
+  console.log(filterType, filterFrom, filterTo);
+
   const loadTransactions = async ({ pageIndex = page } = {}) => {
     setLoading(true);
     setError("");
